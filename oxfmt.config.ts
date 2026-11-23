@@ -1,7 +1,12 @@
 import { defineConfig } from "oxfmt";
 
 export default defineConfig({
-	ignorePatterns: ["pnpm-lock.yaml", "**/dist/**", "**/reports/**"],
+	ignorePatterns: [
+		"pnpm-lock.yaml",
+		"**/dist/**",
+		"**/reports/**",
+		"public/mockServiceWorker.js",
+	],
 	printWidth: 80,
 	useTabs: true,
 	sortImports: {

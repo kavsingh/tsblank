@@ -1,5 +1,13 @@
 # pnpm
+/adopt-rtk-query
+/build-slices-and-selectors
+/debug-redux-toolkit-apps
+/design-state-ownership
+/handle-side-effects
+/migrate-to-modern-redux
+/modern-redux
 /reactivity-diagnostics
+/redux-dataflow
 /server-components
 /solid-2.0
 /solid-2.0-cheatsheet
