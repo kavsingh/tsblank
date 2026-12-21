@@ -1,6 +1,7 @@
 import path from "node:path";
 
 import jestDom from "eslint-plugin-jest-dom";
+import solid from "eslint-plugin-solid/configs/v2-strict";
 import testingLibrary from "eslint-plugin-testing-library";
 import { defineConfig } from "oxlint";
 import { tailwindcss } from "oxlint-tailwindcss/config";
@@ -27,6 +28,8 @@ export default defineConfig({
 	},
 	env: { node: true },
 	settings: {
+		...solid.settings,
+
 		tailwindcss: {
 			entryPoint: path.resolve(import.meta.dirname, "src/index.css"),
 			attributePatterns: ["^classNames$", "^.+ClassName$", "^.+ClassNames$"],
@@ -137,9 +140,11 @@ export default defineConfig({
 		{
 			files: ["src/**"],
 			env: { browser: true, node: false },
-			jsPlugins: [...tailwindConfig.jsPlugins],
+			jsPlugins: ["eslint-plugin-solid", "oxlint-tailwindcss"],
 			rules: {
 				"import/no-nodejs-modules": "error",
+
+				...solid.rules,
 
 				...tailwindConfig.rules,
 				"tailwindcss/prefer-scale-token": "error",
