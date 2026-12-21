@@ -160,6 +160,10 @@ export default defineConfig({
 				"tailwindcss/no-unnecessary-whitespace": "error",
 				// Design-system guardrails
 				"tailwindcss/no-hardcoded-colors": "error",
+
+				// Added
+				"tailwindcss/prefer-scale-token": "error",
+				"tailwindcss/prefer-theme-tokens": "error",
 			},
 		},
 
