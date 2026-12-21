@@ -1,9 +1,5 @@
-import tailwindcss from "eslint-plugin-better-tailwindcss";
-import { getDefaultSelectors } from "eslint-plugin-better-tailwindcss/defaults";
-import {
-	SelectorKind,
-	MatcherType,
-} from "eslint-plugin-better-tailwindcss/types";
+import path from "node:path";
+
 import jestDom from "eslint-plugin-jest-dom";
 import testingLibrary from "eslint-plugin-testing-library";
 import { defineConfig } from "oxlint";
@@ -28,33 +24,10 @@ export default defineConfig({
 	},
 	env: { node: true },
 	settings: {
-		"better-tailwindcss": {
-			cwd: import.meta.dirname,
-			entryPoint: "src/index.css",
-			selectors: [
-				...getDefaultSelectors(),
-				...["^classNames$", "^.+ClassName$", "^.+ClassNames$"].map((name) => ({
-					name,
-					kind: SelectorKind.Attribute,
-					match: [
-						{ type: MatcherType.String },
-						{ type: MatcherType.ObjectValue },
-					],
-				})),
-				{
-					name: "^.+ClassName$",
-					kind: SelectorKind.Variable,
-					match: [{ type: MatcherType.String }],
-				},
-				{
-					name: "^.+ClassNames$",
-					kind: SelectorKind.Variable,
-					match: [
-						{ type: MatcherType.String },
-						{ type: MatcherType.ObjectValue },
-					],
-				},
-			],
+		tailwindcss: {
+			entryPoint: path.resolve(import.meta.dirname, "src/index.css"),
+			attributePatterns: ["^classNames$", "^.+ClassName$", "^.+ClassNames$"],
+			variablePatterns: ["^.+ClassName$", "^.+ClassNames$"],
 		},
 
 		vitest: { typecheck: true },
@@ -161,13 +134,32 @@ export default defineConfig({
 		{
 			files: ["src/**"],
 			env: { browser: true, node: false },
-			jsPlugins: ["eslint-plugin-better-tailwindcss"],
+			jsPlugins: ["oxlint-tailwindcss"],
 			rules: {
 				"import/no-nodejs-modules": "error",
 
-				...tailwindcss.configs["recommended-error"].rules,
-				"better-tailwindcss/enforce-consistent-line-wrapping": "off",
-				"better-tailwindcss/enforce-logical-properties": "error",
+				// https://oxlint-tailwindcss.pages.dev/setup#_3-recommended-starter-rule-set
+				// Correctness
+				"tailwindcss/no-conflicting-classes": "error",
+				"tailwindcss/no-contradicting-variants": "error",
+				"tailwindcss/no-dark-without-light": "error",
+				"tailwindcss/no-duplicate-classes": "error",
+				"tailwindcss/no-dynamic-classes": "error",
+				"tailwindcss/no-unknown-classes": "error",
+				// Modernization
+				"tailwindcss/enforce-canonical": "error",
+				"tailwindcss/enforce-negative-arbitrary-values": "error",
+				"tailwindcss/no-deprecated-classes": "error",
+				"tailwindcss/no-unnecessary-arbitrary-value": "error",
+				// Consistency
+				"tailwindcss/consistent-variant-order": "error",
+				"tailwindcss/enforce-consistent-important-position": "error",
+				"tailwindcss/enforce-consistent-variable-syntax": "error",
+				"tailwindcss/enforce-shorthand": "error",
+				"tailwindcss/enforce-sort-order": "error",
+				"tailwindcss/no-unnecessary-whitespace": "error",
+				// Design-system guardrails
+				"tailwindcss/no-hardcoded-colors": "error",
 			},
 		},
 

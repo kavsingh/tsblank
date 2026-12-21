@@ -7,12 +7,5 @@ verifyDepsBeforeRun: prompt
 
 savePrefix: ''
 
-skills:
-  dirs:
-    - .agents/skills
-    - .claude/skills
-    - .github/skills
-
 allowBuilds:
   lefthook: true
-  nx: true

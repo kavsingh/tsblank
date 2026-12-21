@@ -18,30 +18,30 @@
 		"preview": "vite preview"
 	},
 	"dependencies": {
-		"tailwind-variants": "4.0.2"
+		"tailwind-variants": "4.1.0"
 	},
 	"devDependencies": {
 		"@tailwindcss/vite": "4.3.5",
 		"@testing-library/dom": "10.4.2",
 		"@testing-library/jest-dom": "8.0.0",
-		"@testing-library/user-event": "14.6.13",
+		"@testing-library/user-event": "14.6.15",
 		"@tsconfig/node26": "26.0.2",
 		"@tsconfig/strictest": "2.0.9",
-		"@types/node": "26.6.6",
-		"@vitest/coverage-v8": "5.1.1",
-		"eslint-plugin-better-tailwindcss": "4.11.0",
-		"eslint-plugin-jest-dom": "5.11.0",
-		"eslint-plugin-testing-library": "7.16.2",
-		"jsdom": "31.0.1",
-		"lefthook": "2.2.2",
-		"oxfmt": "0.79.0",
-		"oxlint": "1.94.0",
-		"oxlint-tsgolint": "7.0.2007",
+		"@types/node": "26.6.12",
+		"@vitest/coverage-v8": "5.1.2",
+		"eslint-plugin-jest-dom": "5.12.2",
+		"eslint-plugin-testing-library": "7.16.3",
+		"jsdom": "31.3.0",
+		"lefthook": "2.3.3",
+		"oxfmt": "0.83.0",
+		"oxlint": "1.98.0",
+		"oxlint-tailwindcss": "1.17.4",
+		"oxlint-tsgolint": "7.1.2000",
 		"tailwindcss": "4.3.5",
-		"typescript": "7.0.2",
-		"vite": "8.3.8",
-		"vite-plugin-checker": "1.0.0",
-		"vitest": "5.1.1"
+		"typescript": "7.1.2",
+		"vite": "8.4.4",
+		"vite-plugin-checker": "1.1.0",
+		"vitest": "5.1.2"
 	},
-	"packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975"
+	"packageManager": "pnpm@12.30.1+sha512.d097715d3b7b03933428fe0674dbcebd8feba73d08a05d9e0280138846b4aefecf56d8bf809fca0cd7e7362f28e16cb5fdd5fcd9effd5b44269da9895d4ac7a9"
 }
