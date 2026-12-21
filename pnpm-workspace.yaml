@@ -7,5 +7,6 @@ verifyDepsBeforeRun: prompt
 
 savePrefix: ''
 
-allowBuilds:
-  lefthook: true
+permissions:
+  lefthook:
+    build: true
