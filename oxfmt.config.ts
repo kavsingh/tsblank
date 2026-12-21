@@ -1,7 +1,7 @@
 import { defineConfig } from "oxfmt";
 
 export default defineConfig({
-	ignorePatterns: ["pnpm-*.yaml", "**/dist/**", "**/reports/**"],
+	ignorePatterns: ["pnpm-lock.yaml", "**/dist/**", "**/reports/**"],
 	printWidth: 80,
 	useTabs: true,
 	sortImports: {
@@ -17,5 +17,6 @@ export default defineConfig({
 	},
 	overrides: [
 		{ files: ["*.{json,jsonc}"], options: { trailingComma: "none" } },
+		{ files: ["pnpm-workspace.yaml"], options: { singleQuote: true } },
 	],
 });
