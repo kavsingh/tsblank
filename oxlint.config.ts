@@ -3,6 +3,9 @@ import path from "node:path";
 import jestDom from "eslint-plugin-jest-dom";
 import testingLibrary from "eslint-plugin-testing-library";
 import { defineConfig } from "oxlint";
+import { tailwindcss } from "oxlint-tailwindcss/config";
+
+const tailwindConfig = tailwindcss();
 
 export default defineConfig({
 	options: {
@@ -134,34 +137,11 @@ export default defineConfig({
 		{
 			files: ["src/**"],
 			env: { browser: true, node: false },
-			jsPlugins: ["oxlint-tailwindcss"],
+			jsPlugins: [...tailwindConfig.jsPlugins],
 			rules: {
 				"import/no-nodejs-modules": "error",
 
-				// https://oxlint-tailwindcss.pages.dev/setup#_3-recommended-starter-rule-set
-				// Correctness
-				"tailwindcss/no-conflicting-classes": "error",
-				"tailwindcss/no-contradicting-variants": "error",
-				"tailwindcss/no-dark-without-light": "error",
-				"tailwindcss/no-duplicate-classes": "error",
-				"tailwindcss/no-dynamic-classes": "error",
-				"tailwindcss/no-unknown-classes": "error",
-				// Modernization
-				"tailwindcss/enforce-canonical": "error",
-				"tailwindcss/enforce-negative-arbitrary-values": "error",
-				"tailwindcss/no-deprecated-classes": "error",
-				"tailwindcss/no-unnecessary-arbitrary-value": "error",
-				// Consistency
-				"tailwindcss/consistent-variant-order": "error",
-				"tailwindcss/enforce-consistent-important-position": "error",
-				"tailwindcss/enforce-consistent-variable-syntax": "error",
-				"tailwindcss/enforce-shorthand": "error",
-				"tailwindcss/enforce-sort-order": "error",
-				"tailwindcss/no-unnecessary-whitespace": "error",
-				// Design-system guardrails
-				"tailwindcss/no-hardcoded-colors": "error",
-
-				// Added
+				...tailwindConfig.rules,
 				"tailwindcss/prefer-scale-token": "error",
 				"tailwindcss/prefer-theme-tokens": "error",
 			},
